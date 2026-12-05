@@ -13,31 +13,29 @@ public class BillCalculator {
      * @return the final total after any discount
      */
 
-    public static double calculateBill(List<List<Double>> devices){
+    public static double calculateSubtotal(List<Device> devices){
         double total = 0;
 
-        for (List<Double> services : devices ){
+        for (Device device : devices ){
             total += INSPECTION_FEE;
-            for (double charge : services){
-                total += charge;
+            for (Service service : device.getServices()){
+                total += service.getCharge();
             }
         }
-        double discount = 0;
-        if (total > DISCOUNT_LIMIT){
-            discount = total * DISCOUNT_RATE;
+        return total;
+    }
+
+        /** 10% of the subtotal if it is strictly above LKR 25,000, else 0. */
+
+        public static double calculateDiscount(double subtotal) {
+            if (subtotal > DISCOUNT_LIMIT){
+                return subtotal > DISCOUNT_LIMIT ? subtotal * DISCOUNT_RATE : 0;
+            }
+            return 0;
         }
 
-        return total - discount;
+        public static double calculateFinalBill(List<Device> devices){
+            double subtotal = calculateSubtotal(devices);
+            return subtotal - calculateDiscount(subtotal);
+        }
     }
-
-    public static void main(String[] args){
-
-        System.out.println(calculateBill(List.of(List.of(5000.0))));
-
-        System.out.println(calculateBill(List.of(List.of(24200.0))));
-
-        System.out.println(calculateBill(List.of(List.of(24201.0))));
-
-        System.out.println(calculateBill(List.of(List.of(15000.0), List.of(12000.0))));
-    }
-}
