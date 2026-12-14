@@ -2,7 +2,7 @@ import java.util.List;
 
 public class BillCalculator {
 
-    private static final double INSPECTION_FEE = 800.0;
+    public static final double INSPECTION_FEE = 800.0;
     private static final double DISCOUNT_LIMIT = 25000.0;
     private static final double DISCOUNT_RATE = 0.10;
 

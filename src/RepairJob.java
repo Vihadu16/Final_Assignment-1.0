@@ -28,4 +28,21 @@ public class RepairJob {
     public JobStatus getStatus() { return status; }
 
     public void setStatus(JobStatus status) { this.status = status; }
+
+    /** A multi-line description used when displaying a job. */
+
+    public String getSummary(){
+        StringBuilder sb = new StringBuilder();
+        sb.append(String.format("Job #%d | Customer: %s | Status: %s%n", jobNumber, customer.getFullname(), status));
+
+        int number = 1;
+        for (Device device : devices){
+            sb.append(String.format(" %Device %d: %s%n", number++, device.getDescription()));
+            for (Service service : device.getServices()){
+                sb.append(String.format("     - %s (LKR %,.2f)%n", service.getName(), service.getCharge()));
+            }
+        }
+        sb.append(String.format("  Final bull: LKR %,.2f", finalBill));
+        return sb.toString();
+    }
 }

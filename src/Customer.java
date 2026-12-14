@@ -1,12 +1,14 @@
 public class Customer {
 
     private final String username;
-    private final String password;
+    private final byte[] salt;
+    private final byte[] passwordHassh;
     private final String fullname;
 
     public Customer(String username, String password, String fullname){
         this.username = username;
-        this.password = password;
+        this.salt = PasswordUtil.generateSalt();
+        this.passwordHassh = PasswordUtil.hash(password, salt);
         this.fullname = fullname;
     }
 
@@ -16,6 +18,6 @@ public class Customer {
     /** Return true if the supplied password matches. */
 
     public boolean checkPassword(String attempt){
-        return password.equals(attempt);
+        return PasswordUtil.matches(attempt, salt, passwordHassh);
     }
 }

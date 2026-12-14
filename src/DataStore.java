@@ -27,4 +27,28 @@ public class DataStore {
         customers.add(new Customer("kasuni", "kasuni123", "Kasuni Silva"));
         customers.add(new Customer("ruwan", "ruwan123", "Ruwan Fernando"));
     }
+
+    private int nextServiceID = 9;    // sample services use 1 to 8
+
+    public Service findServicesByID(int id){
+        for (Service service : services){
+            if (service.getId() == id){
+                return service;
+            }
+        }
+        return null;
+    }
+
+    public RepairJob findJobNumber(int jobNumber){
+        for (RepairJob job : jobs){
+            if (job.getNextJobNumber() == jobNumber){
+                return job;
+            }
+        }
+        return null;
+    }
+
+    public void addService(String name, double charge, int days){
+        services.add(new Service(nextServiceID++, name, charge, days));
+    }
 }
